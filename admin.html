@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Admin · Las Américas</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { background: #0f1115; color: #e6e6e6; font-family: system-ui, sans-serif; margin: 0; padding: 24px; }
+  .admin-wrap { max-width: 1100px; margin: 0 auto; }
+  .admin-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+  .admin-header h1 { font-size: 1.6rem; margin: 0; }
+  .admin-header a { color: #f5b942; text-decoration: none; font-weight: 600; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 28px; }
+  .card { background: #1a1d24; border: 1px solid #2a2f3a; border-radius: 14px; padding: 18px; }
+  .card .num { font-size: 2rem; font-weight: 800; color: #f5b942; }
+  .card .lbl { font-size: .85rem; color: #9aa3b2; margin-top: 4px; }
+  .panel { background: #1a1d24; border: 1px solid #2a2f3a; border-radius: 14px; padding: 18px; margin-bottom: 22px; }
+  .panel h2 { font-size: 1.1rem; margin: 0 0 14px; display: flex; justify-content: space-between; align-items: center; }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #2a2f3a; }
+  th { color: #9aa3b2; font-weight: 600; font-size: .8rem; text-transform: uppercase; }
+  tr:hover td { background: #20242d; }
+  .empty { color: #6b7385; font-style: italic; padding: 12px 0; }
+  .btn-sm { background: #f5b942; color: #14161a; border: none; border-radius: 8px; padding: 6px 10px; font-weight: 700; cursor: pointer; font-size: .78rem; }
+  .btn-sm.danger { background: #e5484d; color: #fff; }
+  .btn-sm + .btn-sm { margin-left: 6px; }
+  #loginGate { max-width: 360px; margin: 12vh auto; background: #1a1d24; border: 1px solid #2a2f3a; border-radius: 16px; padding: 28px; }
+  #loginGate h2 { margin: 0 0 18px; text-align: center; }
+  #loginGate input { width: 100%; box-sizing: border-box; padding: 12px; border-radius: 10px; border: 1px solid #2a2f3a; background: #0f1115; color: #e6e6e6; margin-bottom: 12px; }
+  #loginGate button { width: 100%; padding: 12px; border-radius: 10px; border: none; background: #f5b942; color: #14161a; font-weight: 800; cursor: pointer; }
+  #loginGate p { color: #e5484d; font-size: .85rem; min-height: 1em; margin: 10px 0 0; text-align: center; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- PUERTA DE ACCESO -->
+<div id="loginGate">
+  <h2>⚙️ Panel Admin</h2>
+  <input type="password" id="adminPass" placeholder="Contraseña de administrador" autocomplete="current-password">
+  <button id="adminLogin">Entrar</button>
+  <p id="adminErr"></p>
+</div>
+
+<!-- PANEL -->
+<div class="admin-wrap hidden" id="adminPanel">
+  <div class="admin-header">
+    <h1>🍽️ Las Américas · Administración</h1>
+    <div>
+      <a href="index.html">← Volver al sitio</a>
+      <button class="btn-sm danger" id="logoutBtn" style="margin-left:12px">Salir</button>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="num" id="statReservas">0</div><div class="lbl">Reservas</div></div>
+    <div class="card"><div class="num" id="statPedidos">0</div><div class="lbl">Pedidos</div></div>
+    <div class="card"><div class="num" id="statUsuarios">0</div><div class="lbl">Usuarios registrados</div></div>
+    <div class="card"><div class="num" id="statIngresos">$0</div><div class="lbl">Ingresos estimados</div></div>
+  </div>
+
+  <div class="panel">
+    <h2>📅 Reservas <button class="btn-sm" onclick="exportar('reservas')">Exportar CSV</button></h2>
+    <div id="tablaReservas"></div>
+  </div>
+
+  <div class="panel">
+    <h2>🛒 Pedidos <button class="btn-sm" onclick="exportar('pedidos')">Exportar CSV</button></h2>
+    <div id="tablaPedidos"></div>
+  </div>
+
+  <div class="panel">
+    <h2>👥 Usuarios <button class="btn-sm" onclick="exportar('usuarios')">Exportar CSV</button></h2>
+    <div id="tablaUsuarios"></div>
+  </div>
+</div>
+
+<script>
+const CLAVE_ADMIN = 'admin123'; // cámbiala si quieres
+
+const gate = document.getElementById('loginGate');
+const panel = document.getElementById('adminPanel');
+
+if (sessionStorage.getItem('adminLasAmericas') === 'ok') mostrarPanel();
+
+document.getElementById('adminLogin').addEventListener('click', () => {
+  const val = document.getElementById('adminPass').value;
+  if (val === CLAVE_ADMIN) {
+    sessionStorage.setItem('adminLasAmericas', 'ok');
+    mostrarPanel();
+  } else {
+    document.getElementById('adminErr').textContent = '⚠️ Contraseña incorrecta';
+  }
+});
+
+document.getElementById('adminPass').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('adminLogin').click();
+});
+
+document.getElementById('logoutBtn').addEventListener('click', () => {
+  sessionStorage.removeItem('adminLasAmericas');
+  location.reload();
+});
+
+function mostrarPanel() {
+  gate.classList.add('hidden');
+  panel.classList.remove('hidden');
+  renderTodo();
+}
+
+function leer(clave) { try { return JSON.parse(localStorage.getItem(clave) || '[]'); } catch { return []; } }
+function guardar(clave, data) { localStorage.setItem(clave, JSON.stringify(data)); }
+
+function renderTodo() {
+  const reservas = leer('reservasLasAmericas');
+  const pedidos = leer('pedidosLasAmericas');
+  const usuarios = leer('usuariosLasAmericas');
+
+  document.getElementById('statReservas').textContent = reservas.length;
+  document.getElementById('statPedidos').textContent = pedidos.length;
+  document.getElementById('statUsuarios').textContent = usuarios.length;
+  const ingresos = pedidos.reduce((a, p) => a + (Number(p.total) || 0), 0);
+  document.getElementById('statIngresos').textContent = '$' + ingresos.toFixed(2);
+
+  renderTabla('tablaReservas', reservas, ['nombre','email','telefono','fecha','hora','personas','ocasion'], 'reservasLasAmericas');
+  renderTabla('tablaPedidos', pedidos, ['fecha','items','total'], 'pedidosLasAmericas');
+  renderTabla('tablaUsuarios', usuarios, ['nombre','email'], 'usuariosLasAmericas', true);
+}
+
+function renderTabla(contId, data, cols, clave, ocultarPass) {
+  const cont = document.getElementById(contId);
+  if (!data.length) { cont.innerHTML = '<div class="empty">Sin registros todavía.</div>'; return; }
+  let html = '<table><thead><tr>';
+  cols.forEach(c => html += `<th>${c}</th>`);
+  html += '<th>Acciones</th></tr></thead><tbody>';
+  data.forEach((row, i) => {
+    html += '<tr>';
+    cols.forEach(c => {
+      let v = row[c];
+      if (Array.isArray(v)) v = v.map(x => `${x.cantidad}x ${x.nombre}`).join(', ');
+      if (c === 'total') v = '$' + (Number(v) || 0).toFixed(2);
+      html += `<td>${v ?? '—'}</td>`;
+    });
+    html += `<td><button class="btn-sm danger" onclick="borrar('${clave}',${i})">Eliminar</button></td></tr>`;
+  });
+  html += '</tbody></table>';
+  cont.innerHTML = html;
+}
+
+function borrar(clave, idx) {
+  if (!confirm('¿Eliminar este registro?')) return;
+  const data = leer(clave);
+  data.splice(idx, 1);
+  guardar(clave, data);
+  renderTodo();
+}
+
+function exportar(clave) {
+  const data = leer(clave === 'reservas' ? 'reservasLasAmericas' : clave === 'pedidos' ? 'pedidosLasAmericas' : 'usuariosLasAmericas');
+  if (!data.length) { alert('No hay datos para exportar.'); return; }
+  const cols = Object.keys(data[0]).filter(k => k !== 'pass');
+  const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  let csv = cols.join(',') + '\n';
+  data.forEach(row => {
+    csv += cols.map(c => {
+      let v = row[c];
+      if (Array.isArray(v)) v = v.map(x => `${x.cantidad}x ${x.nombre}`).join(' | ');
+      return esc(v);
+    }).join(',') + '\n';
+  });
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `las_americas_${clave}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+</script>
+</body>
+</html>

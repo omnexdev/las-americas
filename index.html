@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Las Américas - Restaurante gourmet con lo mejor de la cocina latinoamericana. Reserva tu mesa, explora nuestro menú y disfruta una experiencia única.">
+<title>Las Américas | Restaurante Gourmet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- NAVBAR (inyectado por app.js) -->
+<div id="navbar-mount"></div>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-badge">✦ Cocina de autor latinoamericana ✦</span>
+    <h1 class="hero-title">Sabores de las <span>Américas</span></h1>
+    <p class="hero-subtitle">Un viaje culinario por los sabores más auténticos del continente. Ingredientes frescos, técnica gourmet y pasión en cada plato.</p>
+    <div class="hero-buttons">
+      <a href="menu.html" class="btn btn-primary">Explorar Menú</a>
+      <a href="reservas.html" class="btn btn-outline">Reservar Mesa</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong data-count="15">0</strong><span>Años de experiencia</span></div>
+      <div class="stat"><strong data-count="120">0</strong><span>Platos únicos</span></div>
+      <div class="stat"><strong data-count="50">0</strong><span>Chefs expertos</span></div>
+      <div class="stat"><strong data-count="98">0</strong><span>% Satisfacción</span></div>
+    </div>
+  </div>
+  <a href="#nosotros" class="scroll-down" aria-label="Bajar">↓</a>
+</section>
+
+<!-- SOBRE NOSOTROS -->
+<section class="about" id="nosotros">
+  <div class="container about-grid">
+    <div class="about-image reveal">
+      <div class="about-img-card">🍽️</div>
+      <div class="about-badge"><strong>4.9★</strong><span>+2.500 reseñas</span></div>
+    </div>
+    <div class="about-text reveal">
+      <span class="section-tag">Nuestra Historia</span>
+      <h2 class="section-title">Tradición y vanguardia en cada bocado</h2>
+      <p>En <strong>Las Américas</strong> celebramos la riqueza culinaria de todo un continente. Desde las costas del Caribe hasta los Andes, nuestro menú fusiona técnicas ancestrales con la innovación de la alta cocina moderna.</p>
+      <p>Cada plato es una historia, cada ingrediente es seleccionado a mano por nuestro equipo de chefs, y cada visita es una experiencia que busca sorprenderte.</p>
+      <ul class="about-features">
+        <li>✅ Ingredientes 100% frescos y de temporada</li>
+        <li>✅ Chefs galardonados internacionalmente</li>
+        <li>✅ Opciones veganas, sin gluten y vegetarianas</li>
+        <li>✅ Ambiente elegante y acogedor</li>
+      </ul>
+      <a href="reservas.html" class="btn btn-primary">Vive la experiencia</a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPLORAR SECCIONES -->
+<section class="section-pad" style="background:#faf7f2">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Explora</span>
+      <h2 class="section-title">Todo lo que Las Américas tiene para ti</h2>
+      <p class="section-desc">Ahora cada sección tiene su propia página, más rápida y organizada.</p>
+    </div>
+    <div class="explore-grid">
+      <a href="menu.html" class="explore-card reveal"><span class="em">🍽️</span><h3>Menú</h3><p>18 platos latinoamericanos con filtros por categoría y carrito.</p><span class="go">Ver menú →</span></a>
+      <a href="especialidades.html" class="explore-card reveal"><span class="em">⭐</span><h3>Especialidades</h3><p>Los platos estrella de la casa, seleccionados por nuestros chefs.</p><span class="go">Descubrir →</span></a>
+      <a href="galeria.html" class="explore-card reveal"><span class="em">📸</span><h3>Galería</h3><p>Un vistazo a nuestra experiencia, ambiente y presentaciones.</p><span class="go">Ver galería →</span></a>
+      <a href="reservas.html" class="explore-card reveal"><span class="em">📅</span><h3>Reservas</h3><p>Reserva tu mesa en segundos, elige fecha, hora y ocasión.</p><span class="go">Reservar →</span></a>
+      <a href="contacto.html" class="explore-card reveal"><span class="em">📍</span><h3>Contacto</h3><p>Dirección, teléfono, horarios y redes sociales.</p><span class="go">Contactar →</span></a>
+      <a href="menu.html" class="explore-card reveal"><span class="em">🛒</span><h3>Pedidos</h3><p>Agrega al carrito y paga con tarjeta, PayPal o WhatsApp.</p><span class="go">Pedir ahora →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testimonials" id="testimonios">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Testimonios</span>
+      <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Una experiencia inolvidable. El ceviche es simplemente espectacular y el servicio impecable."</p>
+        <div class="testimonial-author"><span>👩</span><div><strong>María González</strong><small>Cliente frecuente</small></div></div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"El mejor restaurante latinoamericano que he probado. La parrilla argentina es de otro nivel."</p>
+        <div class="testimonial-author"><span>👨</span><div><strong>Carlos Ramírez</strong><small>Food blogger</small></div></div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Celebré mi aniversario aquí y fue perfecto. Ambiente elegante, comida deliciosa y atención de lujo."</p>
+        <div class="testimonial-author"><span>👩‍🦰</span><div><strong>Laura Martínez</strong><small>Cliente</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+  <div class="container">
+    <h2>¿Listo para vivir la experiencia?</h2>
+    <p>Reserva tu mesa hoy y déjate sorprender por los sabores de todo un continente.</p>
+    <a href="reservas.html" class="btn">Reservar mesa</a>
+  </div>
+</section>
+
+<!-- FOOTER (inyectado por app.js) -->
+<div id="footer-mount"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

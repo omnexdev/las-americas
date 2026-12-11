@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Reserva tu mesa en Las Américas. Elige fecha, hora, número de personas y ocasión especial. Confirmación inmediata.">
+<title>Reservas | Las Américas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body>
+
+<div id="navbar-mount"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="section-tag">Te esperamos</span>
+    <h1>Reserva tu <em>Mesa</em></h1>
+    <p>Completa el formulario y asegura tu lugar. Confirmación inmediata y atención personalizada.</p>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container contact-grid">
+    <div class="contact-card reveal">
+      <h3>📅 Formulario de reserva</h3>
+      <form id="reservasForm" class="modal-form" style="padding:0">
+        <div class="form-group"><label>Nombre completo *</label><input type="text" name="nombre" id="nombre" required placeholder="Tu nombre"></div>
+        <div class="form-group"><label>Email *</label><input type="email" name="email" id="email" required placeholder="tu@email.com"></div>
+        <div class="form-group"><label>Teléfono *</label><input type="tel" name="telefono" id="telefono" required placeholder="+1 234 567 890"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Fecha *</label><input type="date" name="fecha" id="fecha" required></div>
+          <div class="form-group"><label>Hora *</label><input type="time" name="hora" id="hora" required min="12:00" max="23:00"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Personas *</label><select name="personas" id="personas" required><option value="">Selecciona</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select></div>
+          <div class="form-group"><label>Ocasión</label><select name="ocasion" id="ocasion"><option value="">Ninguna</option><option>Cumpleaños</option><option>Aniversario</option><option>Cena de negocios</option><option>Celebración especial</option></select></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Confirmar reserva</button>
+        <p class="form-note" id="formNote"></p>
+      </form>
+    </div>
+
+    <div class="contact-card reveal">
+      <h3>📍 Información útil</h3>
+      <div class="contact-line"><span class="ic">🕐</span><div><strong>Horario</strong><span>Lun-Vie 12:00-23:00 · Sáb-Dom 12:00-00:00</span></div></div>
+      <div class="contact-line"><span class="ic">📞</span><div><strong>Teléfono</strong><span>+1 234 567 890</span></div></div>
+      <div class="contact-line"><span class="ic">✉️</span><div><strong>Email</strong><span>reservas@lasamericas.com</span></div></div>
+      <div class="contact-line"><span class="ic">📍</span><div><strong>Dirección</strong><span>Av. Central 123, Ciudad</span></div></div>
+      <div class="contact-line"><span class="ic">👔</span><div><strong>Dress code</strong><span>Smart casual. No se permite ropa de playa.</span></div></div>
+      <div class="map-box">🗺️</div>
+      <p style="margin-top:16px;font-size:.9rem;opacity:.75">Para grupos de más de 8 personas, contáctanos por WhatsApp y te prepararemos una experiencia a medida.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container">
+    <h2>¿Prefieres pedir a domicilio?</h2>
+    <p>Explora el menú y paga online con tarjeta, PayPal o WhatsApp.</p>
+    <a href="menu.html" class="btn">Ver menú</a>
+  </div>
+</section>
+
+<div id="footer-mount"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Galería de Las Américas: ambiente, platos y experiencia gastronómica latinoamericana en imágenes.">
+<title>Galería | Las Américas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="extra.css">
+<style>
+  .gal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:38px}
+  .gal-item{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:3.4rem;cursor:pointer;transition:transform .3s,box-shadow .3s}
+  .gal-item:hover{transform:scale(1.03);box-shadow:0 18px 40px rgba(0,0,0,.2)}
+  .gal-item span{position:absolute;bottom:10px;left:14px;color:#fff;font-size:.9rem;font-weight:600;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+  .gal-item::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.45),transparent 55%)}
+  .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:2000;flex-direction:column;gap:16px;color:#fff;padding:20px;text-align:center}
+  .lightbox.open{display:flex}
+  .lightbox .big{font-size:7rem}
+  .lightbox button{background:#ff6b35;border:none;color:#fff;padding:10px 22px;border-radius:30px;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="navbar-mount"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="section-tag">Nuestra Esencia</span>
+    <h1>Galería <em>Las Américas</em></h1>
+    <p>Un recorrido visual por nuestra cocina, nuestros platos y el ambiente que hace única cada visita.</p>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Momentos</span>
+      <h2 class="section-title">Cada imagen, una experiencia</h2>
+      <p class="section-desc">Toca cualquier imagen para verla en grande.</p>
+    </div>
+    <div class="gal-grid" id="galGrid"></div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container">
+    <h2>Vive la experiencia en persona</h2>
+    <p>Reserva tu mesa y descubre todo lo que las imágenes no pueden mostrar.</p>
+    <a href="reservas.html" class="btn">Reservar mesa</a>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox"><div class="big" id="lbIcon">🍽️</div><p id="lbText"></p><button id="lbClose">Cerrar</button></div>
+
+<div id="footer-mount"></div>
+
+<script src="app.js"></script>
+<script>
+  const GALERIA = [
+    {icon:'🥩',label:'Parrilla Argentina',bg:'linear-gradient(135deg,#ff6b35,#f7931e)'},
+    {icon:'🥘',label:'Paella del Caribe',bg:'linear-gradient(135deg,#f1c40f,#f39c12)'},
+    {icon:'🍤',label:'Ceviche Peruano',bg:'linear-gradient(135deg,#e74c3c,#c0392b)'},
+    {icon:'🌮',label:'Tacos Mexicanos',bg:'linear-gradient(135deg,#e67e22,#d35400)'},
+    {icon:'🍰',label:'Tres Leches',bg:'linear-gradient(135deg,#9b59b6,#8e44ad)'},
+    {icon:'🍹',label:'Mojito Cubano',bg:'linear-gradient(135deg,#2ecc71,#1e8449)'},
+    {icon:'🍽️',label:'Ambiente Gourmet',bg:'linear-gradient(135deg,#1a1a2e,#0f3460)'},
+    {icon:'👨‍🍳',label:'Nuestros Chefs',bg:'linear-gradient(135deg,#c0392b,#922b21)'},
+    {icon:'🥂',label:'Celebraciones',bg:'linear-gradient(135deg,#8e44ad,#6c3483)'}
+  ];
+  const grid = document.getElementById('galGrid');
+  grid.innerHTML = GALERIA.map(g=>`<div class="gal-item" style="background:${g.bg}" data-icon="${g.icon}" data-label="${g.label}">${g.icon}<span>${g.label}</span></div>`).join('');
+  const lb = document.getElementById('lightbox');
+  grid.querySelectorAll('.gal-item').forEach(el=> el.addEventListener('click',()=>{
+    document.getElementById('lbIcon').textContent = el.dataset.icon;
+    document.getElementById('lbText').textContent = el.dataset.label;
+    lb.classList.add('open');
+  }));
+  document.getElementById('lbClose').addEventListener('click',()=>lb.classList.remove('open'));
+  lb.addEventListener('click',e=>{ if(e.target===lb) lb.classList.remove('open'); });
+</script>
+</body>
+</html>

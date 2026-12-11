@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Las Américas - Restaurante gourmet con lo mejor de la cocina latinoamericana. Reserva tu mesa, explora nuestro menú y disfruta una experiencia única.">
+<title>Las Américas | Restaurante Gourmet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- BARRA DE PROGRESO -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#inicio" class="logo">
+      <span class="logo-icon">★</span>
+      <span class="logo-text">Las <em>Américas</em></span>
+    </a>
+    <nav class="nav-menu" id="navMenu">
+      <a href="#inicio" class="nav-link active">Inicio</a>
+      <a href="#menu" class="nav-link">Menú</a>
+      <a href="#especialidades" class="nav-link">Especialidades</a>
+      <a href="#galeria" class="nav-link">Galería</a>
+      <a href="#reservas" class="nav-link">Reservas</a>
+      <a href="#contacto" class="nav-link">Contacto</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="Modo oscuro" title="Modo oscuro">🌙</button>
+      <button class="icon-btn" id="loginBtn" aria-label="Cuenta" title="Iniciar sesión">👤</button>
+      <button class="cart-btn" id="cartBtn" aria-label="Ver carrito">
+        🛒 <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <a href="#reservas" class="btn btn-primary nav-cta">Reservar</a>
+      <button class="hamburger" id="hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-badge">✦ Cocina de autor latinoamericana ✦</span>
+    <h1 class="hero-title">Sabores de las <span>Américas</span></h1>
+    <p class="hero-subtitle">Un viaje culinario por los sabores más auténticos del continente. Ingredientes frescos, técnica gourmet y pasión en cada plato.</p>
+    <div class="hero-buttons">
+      <a href="#menu" class="btn btn-primary">Explorar Menú</a>
+      <a href="#reservas" class="btn btn-outline">Reservar Mesa</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong data-count="15">0</strong><span>Años de experiencia</span></div>
+      <div class="stat"><strong data-count="120">0</strong><span>Platos únicos</span></div>
+      <div class="stat"><strong data-count="50">0</strong><span>Chefs expertos</span></div>
+      <div class="stat"><strong data-count="98">0</strong><span>% Satisfacción</span></div>
+    </div>
+  </div>
+  <a href="#menu" class="scroll-down" aria-label="Bajar">↓</a>
+</section>
+
+<!-- SOBRE NOSOTROS -->
+<section class="about" id="nosotros">
+  <div class="container about-grid">
+    <div class="about-image reveal">
+      <div class="about-img-card">🍽️</div>
+      <div class="about-badge">
+        <strong>4.9★</strong>
+        <span>+2.500 reseñas</span>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <span class="section-tag">Nuestra Historia</span>
+      <h2 class="section-title">Tradición y vanguardia en cada bocado</h2>
+      <p>En <strong>Las Américas</strong> celebramos la riqueza culinaria de todo un continente. Desde las costas del Caribe hasta los Andes, nuestro menú fusiona técnicas ancestrales con la innovación de la alta cocina moderna.</p>
+      <p>Cada plato es una historia, cada ingrediente es seleccionado a mano por nuestro equipo de chefs, y cada visita es una experiencia que busca sorprenderte.</p>
+      <ul class="about-features">
+        <li>✅ Ingredientes 100% frescos y de temporada</li>
+        <li>✅ Chefs galardonados internacionalmente</li>
+        <li>✅ Opciones veganas, sin gluten y vegetarianas</li>
+        <li>✅ Ambiente elegante y acogedor</li>
+      </ul>
+      <a href="#reservas" class="btn btn-primary">Vive la experiencia</a>
+    </div>
+  </div>
+</section>
+
+<!-- MENÚ -->
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Nuestro Menú</span>
+      <h2 class="section-title">Descubre nuestros sabores</h2>
+      <p class="section-desc">Filtra por categoría y agrega tus platos favoritos al carrito.</p>
+    </div>
+    <div class="menu-filters" id="menuFilters">
+      <button class="filter-btn active" data-filter="all">Todo</button>
+      <button class="filter-btn" data-filter="entradas">Entradas</button>
+      <button class="filter-btn" data-filter="principales">Principales</button>
+      <button class="filter-btn" data-filter="postres">Postres</button>
+      <button class="filter-btn" data-filter="bebidas">Bebidas</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- ESPECIALIDADES -->
+<section class="specialties" id="especialidades">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Platos Estrella</span>
+      <h2 class="section-title">Especialidades de la casa</h2>
+    </div>
+    <div class="specialties-grid">
+      <div class="specialty-card reveal">
+        <div class="specialty-img" style="background:linear-gradient(135deg,#ff6b35,#f7931e)">🥩</div>
+        <h3>Parrilla Argentina</h3>
+        <p>Cortes premium a la parrilla con chimichurri artesanal y papas rústicas.</p>
+        <span class="price">$28.90</span>
+      </div>
+      <div class="specialty-card reveal">
+        <div class="specialty-img" style="background:linear-gradient(135deg,#2ecc71,#27ae60)">🌮</div>
+        <h3>Tacos Mexicanos</h3>
+        <p>Trilogía de tacos al pastor, cochinita y carnitas con salsas de autor.</p>
+        <span class="price">$18.50</span>
+      </div>
+      <div class="specialty-card reveal">
+        <div class="specialty-img" style="background:linear-gradient(135deg,#e74c3c,#c0392b)">🍤</div>
+        <h3>Ceviche Peruano</h3>
+        <p>Pescado fresco marinado en leche de tigre con camote y choclo.</p>
+        <span class="price">$22.00</span>
+      </div>
+      <div class="specialty-card reveal">
+        <div class="specialty-img" style="background:linear-gradient(135deg,#9b59b6,#8e44ad)">🍰</div>
+        <h3>Tres Leches</h3>
+        <p>Bizcocho esponjoso bañado en tres leches con crema chantilly y canela.</p>
+        <span class="price">$9.90</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="gallery" id="galeria">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Galería</span>
+      <h2 class="section-title">Un vistazo a nuestra experiencia</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item" style="background:linear-gradient(135deg,#ff6b35,#f7931e)">🍽️</div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#3498db,#2980b9)">🍷</div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#2ecc71,#27ae60)">🥗</div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#e74c3c,#c0392b)">🍤</div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#9b59b6,#8e44ad)">🍰</div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#f39c12,#e67e22)">🍸</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testimonials" id="testimonios">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Testimonios</span>
+      <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Una experiencia inolvidable. El ceviche es simplemente espectacular y el servicio impecable."</p>
+        <div class="testimonial-author"><span>👩</span><div><strong>María González</strong><small>Cliente frecuente</small></div></div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"El mejor restaurante latinoamericano que he probado. La parrilla argentina es de otro nivel."</p>
+        <div class="testimonial-author"><span>👨</span><div><strong>Carlos Ramírez</strong><small>Food blogger</small></div></div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Celebré mi aniversario aquí y fue perfecto. Ambiente elegante, comida deliciosa y atención de lujo."</p>
+        <div class="testimonial-author"><span>👩‍🦰</span><div><strong>Laura Martínez</strong><small>Cliente</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVAS -->
+<section class="reservas" id="reservas">
+  <div class="container reservas-grid">
+    <div class="reservas-text reveal">
+      <span class="section-tag">Reservas</span>
+      <h2 class="section-title">Reserva tu mesa</h2>
+      <p>Vive una experiencia gastronómica única. Completa el formulario y asegura tu lugar en Las Américas.</p>
+      <div class="reservas-info">
+        <div><span>📍</span><div><strong>Dirección</strong><p>Av. Central 123, Ciudad</p></div></div>
+        <div><span>🕐</span><div><strong>Horario</strong><p>Lun-Dom: 12:00 - 23:00</p></div></div>
+        <div><span>📞</span><div><strong>Teléfono</strong><p>+1 234 567 890</p></div></div>
+      </div>
+    </div>
+    <form class="reservas-form reveal" id="reservasForm">
+      <div class="form-group">
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="telefono">Teléfono</label>
+          <input type="tel" id="telefono" name="telefono" placeholder="+1 234 567" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fecha">Fecha</label>
+          <input type="date" id="fecha" name="fecha" required>
+        </div>
+        <div class="form-group">
+          <label for="hora">Hora</label>
+          <select id="hora" name="hora" required>
+            <option value="">Seleccionar</option>
+            <option>12:00</option><option>13:00</option><option>14:00</option>
+            <option>19:00</option><option>20:00</option><option>21:00</option><option>22:00</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="personas">Personas</label>
+          <select id="personas" name="personas" required>
+            <option value="">Seleccionar</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option>
+            <option>5</option><option>6</option><option>7</option><option>8+</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="ocasion">Ocasión</label>
+          <select id="ocasion" name="ocasion">
+            <option value="">Opcional</option>
+            <option>Cumpleaños</option><option>Aniversario</option><option>Negocios</option><option>Cita</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="mensaje">Mensaje especial</label>
+        <textarea id="mensaje" name="mensaje" rows="3" placeholder="Alguna petición especial..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Confirmar Reserva</button>
+      <p class="form-note" id="formNote"></p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contacto">
+  <div class="container footer-grid">
+    <div class="footer-col">
+      <a href="#inicio" class="logo footer-logo"><span class="logo-icon">★</span><span class="logo-text">Las <em>Américas</em></span></a>
+      <p>El auténtico sabor de Latinoamérica en un ambiente de lujo y tradición.</p>
+      <div class="social">
+        <a href="#" aria-label="Instagram">📷</a>
+        <a href="#" aria-label="Facebook">👍</a>
+        <a href="#" aria-label="TikTok">🎵</a>
+        <a href="#" aria-label="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Enlaces</h4>
+      <a href="#menu">Menú</a>
+      <a href="#especialidades">Especialidades</a>
+      <a href="#reservas">Reservas</a>
+      <a href="#galeria">Galería</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <p>📍 Av. Central 123, Ciudad</p>
+      <p>📞 +1 234 567 890</p>
+      <p>✉️ info@lasamericas.com</p>
+    </div>
+    <div class="footer-col">
+      <h4>Horario</h4>
+      <p>Lunes a Viernes<br>12:00 - 23:00</p>
+      <p>Sábado y Domingo<br>12:00 - 00:00</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Las Américas. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<!-- CARRITO / PANEL -->
+<aside class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h3>Tu Pedido</h3>
+    <button class="cart-close" id="cartClose" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <p class="cart-empty">Tu carrito está vacío 🛒</p>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">Total: <strong id="cartTotal">$0.00</strong></div>
+    <button class="btn btn-primary btn-block" id="checkoutBtn">Pedir ahora</button>
+  </div>
+</aside>
+<div class="overlay" id="overlay"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<a href="https://wa.me/1234567890" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+<script src="script.js"></script>
+</body>
+</html>

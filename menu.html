@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Menú completo de Las Américas: entradas, principales, postres y bebidas latinoamericanas. Pide online con carrito y pago seguro.">
+<title>Menú | Las Américas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body>
+
+<div id="navbar-mount"></div>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="container">
+    <span class="section-tag">Nuestra Carta</span>
+    <h1>Menú <em>Las Américas</em></h1>
+    <p>18 platos que recorren el continente: entradas, principales, postres y bebidas. Filtra por categoría y agrega tus favoritos al carrito.</p>
+  </div>
+</section>
+
+<!-- MENÚ -->
+<section class="menu-section section-pad" id="menu">
+  <div class="container">
+    <div class="menu-filters" id="menuFilters">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="entradas">Entradas</button>
+      <button class="filter-btn" data-filter="principales">Principales</button>
+      <button class="filter-btn" data-filter="postres">Postres</button>
+      <button class="filter-btn" data-filter="bebidas">Bebidas</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+  <div class="container">
+    <h2>¿Ya elegiste tu plato favorito?</h2>
+    <p>Reserva una mesa y disfruta del menú completo en nuestro restaurante.</p>
+    <a href="reservas.html" class="btn">Reservar mesa</a>
+  </div>
+</section>
+
+<div id="footer-mount"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
